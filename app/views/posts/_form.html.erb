@@ -11,6 +11,12 @@
     </div>
   <% end %>
 
+  <div class="my-5">
+    <%= form.label :images, "Afbeeldingen (max. 3)" %>
+    <%= form.file_field :images, multiple: true, accept: 'image/*', 
+        class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
   <div>
     <%= form.label :title, style: "display: block" %>
     <%= form.text_field :title %>
