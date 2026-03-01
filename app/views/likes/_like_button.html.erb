@@ -1,0 +1,12 @@
+<div id="like_button_<%= dom_id(post) %>">
+  <%= button_to toggle_like_post_path(post), class: "flex items-center gap-1 group" do %>
+    <% if post.likes.exists?(user: Current.user) %>
+      <span class="text-red-500 text-2xl">❤️</span>
+    <% else %>
+      <span class="text-gray-400 group-hover:text-red-400 text-2xl">🤍</span>
+    <% end %>
+    <span class="font-medium text-gray-600">
+      <%= post.likes.count %>
+    </span>
+  <% end %>
+</div>
