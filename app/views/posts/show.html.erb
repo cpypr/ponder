@@ -1,3 +1,5 @@
+<%= turbo_stream_from @post %>
+
 <p style="color: green"><%= notice %></p>
 
 <%= render @post %>
@@ -7,4 +9,24 @@
   <%= link_to "Back to posts", posts_path %>
 
   <%= button_to "Destroy this post", @post, method: :delete %>
+</div>
+
+  <div class="mt-4 flex items-center gap-4">
+    <%= render "likes/like_button", post: @post %>
+
+  </div>
+
+<div class="mt-10">
+  <h3 class="font-bold text-lg">Reacties</h3>
+
+  <%# Bestaande reacties %>
+  <div id="comments" class="my-4">
+    <%= render @post.comments %>
+  </div>
+
+  <%# Nieuwe reactie formulier %>
+  <%= form_with(model: [ @post, @post.comments.build ], class: "mt-4") do |f| %>
+    <%= f.text_area :body, class: "w-full border rounded p-2", placeholder: "Wat vind je ervan?" %>
+    <%= f.submit "Reageer", class: "mt-2 bg-blue-500 text-white px-4 py-2 rounded" %>
+  <% end %>
 </div>
