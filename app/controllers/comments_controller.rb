@@ -7,9 +7,9 @@ class CommentsController < ApplicationController
     @comment.user = Current.user
 
     if @comment.save
-      redirect_to @post, notice: "Reactie geplaatst!"
+      redirect_back_or_to posts_path, notice: "Reactie geplaatst!"
     else
-      redirect_to @post, alert: "Reactie mag niet leeg zijn."
+      redirect_back_or_to posts_path, alert: "Reactie kon niet worden geplaatst."
     end
   end
 

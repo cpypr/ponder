@@ -1,0 +1,4 @@
+  <%= form_with(model: [ post, post.comments.build ], class: "mt-4") do |f| %>
+    <%= f.text_area :body, class: "w-full border rounded p-2", placeholder: "Wat vind je ervan?" %>
+    <%= f.submit "Reageer", class: "mt-2 bg-blue-500 text-white px-4 py-2 rounded" %>
+  <% end %>

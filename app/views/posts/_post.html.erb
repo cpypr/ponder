@@ -1,21 +1,55 @@
-<div id="<%= dom_id post %>">
+<div id="<%= dom_id post %>" class="bg-white p-8 border-b border-gray-200 transition">
 
-  <% if post.images.attached? %>
-    <div class="grid grid-cols-3 gap-2 mt-4">
-      <% post.images.each do |image| %>
-        <%= image_tag image.variant(resize_to_limit: [400, 300]), class: "rounded-lg shadow" %>
+  <div class="flex flex-col gap-3">
+      <span class="text-xs text-gray-400 mx-auto">
+        <%= time_ago_in_words(post.created_at) %> geleden
+      </span>
+    <%# Titel & Tekst %>
+      <h2 class="font-bold text-3xl text-gray-900 mx-auto leading-tight"><%= post.title %></h2>
+
+    <%# De 3 Afbeeldingen Grid %>
+    <div class="flex justify-center w-full max-w-4xl mx-auto">
+      <% if post.images.attached? %>
+        <div class="grid <%= post.images.count > 1 ? 'grid-cols-3' : 'grid-cols-1' %> gap-2 rounded-lg overflow-hidden">
+          <% post.images.each do |image| %>
+            <%= image_tag image.variant(resize_to_limit: [450, 600]), class: "w-full aspect-3/4 object-cover hover:opacity-90 transition" %>
+          <% end %>
+        </div>
       <% end %>
     </div>
-  <% end %>
 
-  <p>
-    <strong>Title:</strong>
-    <%= post.title %>
-  </p>
+    <%# Post Tekst %>
+    <div class="flex justify-center w-full max-w-xl mx-auto">
+      <p class="text-xl text-gray-700 mt-4"><%= post.body %></p>
+    </div>
 
-  <p>
-    <strong>Body:</strong>
-    <%= post.body %>
-  </p>
+    <%# Interactie Balk %>
+    <div class="flex items-center gap-6 mt-2 pt-3 mx-auto">
+      <%= render "likes/like_button", post: post %>
+    </div>
 
+      <div id="comments" class="my-4 w-full max-w-xl mx-auto">
+        <%# Lijst met reacties %>
+        <div id="comments_post_<%= post.id %>" class="space-y-3 mb-4">
+          <% if post.comments.any? %>
+            <%= render post.comments %>
+          <% else %>
+            <p class="text-m text-gray-400 italic no-comments">Nog geen reacties...</p>
+          <% end %>
+        </div>
+
+        <%# Direct reageren formulier %>
+        <% if authenticated? %>
+          <%= form_with(model: [ post, Comment.new ], 
+                        class: "flex flex-col gap-2", 
+                        data: { turbo_frame: "_top" }) do |f| %>
+            <%= f.text_field :body, 
+                placeholder: "Schrijf een reactie...", 
+                class: "w-full rounded-lg border  border-gray-300 focus:border-blue-500 focus:ring-blue-500 sm:text-m p-4" %>
+            <%= f.submit "Stuur", 
+                class: "block mt-2 bg-blue-500 hover:bg-blue-600 text-white text-s font-bold px-4 py-1 rounded-lg cursor-pointer transition" %>
+          <% end %>
+        <% end %>
+      </div>
+  </div>
 </div>

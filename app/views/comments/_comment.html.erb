@@ -1,4 +1,14 @@
-<div class="border-t py-2">
-  <p class="text-sm text-gray-500 font-semibold"><%= comment.user.email_address %></p>
-  <p><%= comment.body %></p>
+<div id="<%= dom_id comment %>" class="p-4 mb-4 rounded-lg bg-gray-50 flex gap-3 items-start">
+
+  <div class="flex items-center justify-center w-10 h-10 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+    <span class="font-medium text-gray-600 dark:text-gray-300"><%= comment.user.email_address.first.upcase %></span>
+  </div>
+
+  <div class="inline-flex flex-col gap-1">  
+    <p><%= comment.body %></p>
+    <span class="text-xs text-gray-400">
+      <%= time_ago_in_words(comment.created_at) %> geleden
+    </span> 
+  </div>
+
 </div>
