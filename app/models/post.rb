@@ -9,6 +9,8 @@ class Post < ApplicationRecord
 
   validate :validate_image_count
 
+  broadcasts_refreshes
+
   private
 
   def validate_image_count
