@@ -1,10 +1,30 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+@layer components {
+  .heart-icon {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    fill: var(--color-gray-500);
+    display: block;
+    transform-origin: center;
+    transition: fill 0.3s, stroke 0.3s, transform 0.3s;
+  }
+
+  .filled.heart-icon {
+    fill: #dd0000;
+  }
+
+  /* When the container has the .active class */
+  .animate-like.heart-icon {
+    animation: pulse 0.8s infinite;
+  }
+
+  /* The Pulse Animation */
+  @keyframes pulse {
+    10% {
+      fill: #ff0000;
+      transform: scale(1.2);
+      /* Adding a slight glow for extra polish */
+      filter: drop-shadow(0 0 5px rgba(225, 0, 0, .3));
+    }
+  }
+}
