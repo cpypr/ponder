@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resources :posts do
-    resources :comments
+    resources :comments, only: [ :create, :destroy ]
 
     member do
       post :toggle_like, to: "likes#toggle"

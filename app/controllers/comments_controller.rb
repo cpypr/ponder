@@ -1,5 +1,6 @@
 class CommentsController < ApplicationController
   before_action :require_authentication
+  before_action :ensure_admin, only: [ :destroy ]
 
   def create
     @post = Post.find(params[:post_id])
@@ -13,9 +14,22 @@ class CommentsController < ApplicationController
     end
   end
 
+  def destroy
+    @post = Post.find(params[:post_id])
+    @comment = @post.comments.find(params[:id])
+    @comment.destroy
+    redirect_back_or_to posts_path, notice: "Reactie verwijderd."
+  end
+
   private
 
   def comment_params
     params.require(:comment).permit(:body)
+  end
+
+  def ensure_admin
+    unless Current.user.admin?
+      redirect_back_or_to posts_path, alert: "Niet geautoriseerd."
+    end
   end
 end

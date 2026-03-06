@@ -1,4 +1,6 @@
 class PostsController < ApplicationController
+  before_action :authenticated?, only: [ :index, :show ]
+  before_action :ensure_admin, only: [ :new, :create, :edit, :update, :destroy ]
   before_action :set_post, only: %i[ show edit update destroy ]
 
   # GET /posts or /posts.json
@@ -66,5 +68,11 @@ class PostsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def post_params
       params.require(:post).permit(:title, :body, images: [])
+    end
+
+    def ensure_admin
+      unless authenticated? && Current.user.admin?
+        redirect_to posts_path, alert: "Alleen de admin mag deze actie uitvoeren."
+      end
     end
 end

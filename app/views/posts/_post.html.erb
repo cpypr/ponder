@@ -1,15 +1,14 @@
 <div id="<%= dom_id post %>" class="bg-white p-8 border-b border-gray-200 transition">
 
   <%= turbo_stream_from post %>
-  
+
   <div class="flex flex-col gap-3">
       <span class="text-xs text-gray-400 mx-auto">
         <%= time_ago_in_words(post.created_at) %> geleden
       </span>
-    <%# Titel & Tekst %>
-      <h2 class="font-bold text-3xl text-gray-900 mx-auto leading-tight"><%= post.title %></h2>
+    
+    <h2 class="font-bold text-3xl text-gray-900 mx-auto leading-tight"><%= post.title %></h2>
 
-    <%# De 3 Afbeeldingen Grid %>
     <div class="flex justify-center w-full max-w-4xl mx-auto">
       <% if post.images.attached? %>
         <div class="grid <%= post.images.count > 1 ? 'grid-cols-3' : 'grid-cols-1' %> gap-2 rounded-lg overflow-hidden">
@@ -20,12 +19,10 @@
       <% end %>
     </div>
 
-    <%# Post Tekst %>
     <div class="flex justify-center w-full max-w-xl mx-auto">
       <p class="text-xl text-gray-700 mt-4"><%= post.body %></p>
     </div>
 
-    <%# Interactie Balk %>
     <div class="flex items-center gap-6 mt-2 pt-3 mx-auto">
       <%= render "likes/like_button", post: post %>
     </div>
@@ -40,7 +37,6 @@
           <% end %>
         </div>
 
-        <%# Direct reageren formulier %>
         <% if authenticated? %>
           <%= form_with(model: [ post, Comment.new ], 
                         class: "flex flex-col gap-2", 
